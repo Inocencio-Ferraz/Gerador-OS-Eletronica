@@ -245,6 +245,15 @@
         background: #1d4ed8;
       }
 
+      .botao-whatsapp {
+        background: #25d366;
+        color: #ffffff;
+      }
+
+      .botao-whatsapp:hover {
+        background: #1da851;
+      }
+
       .botao-secundario {
         background: #eef2f7;
         color: #374151;
@@ -1132,6 +1141,18 @@
               </button>
             </div>
 
+            <div class="acoes">
+              <button
+                type="button"
+                id="botaoWhatsApp"
+                class="botao botao-whatsapp"
+                onclick="abrirWhatsAppOS()"
+                hidden
+              >
+                Enviar WhatsApp
+              </button>
+            </div>
+
             <div id="mensagemDetalhes" class="mensagem"></div>
           </div>
         </section>
@@ -1616,9 +1637,44 @@
 
         $("novoStatus").value = os.status;
         $("novoGasto").value = Number(os.gasto || 0).toFixed(2);
+        $("botaoWhatsApp").hidden = os.status !== "Concluído" || !os.telefone;
         mensagem("mensagemDetalhes", "");
         $("detalhesOS").classList.add("visivel");
         $("detalhesOS").scrollIntoView({ behavior: "smooth" });
+      }
+
+      function abrirWhatsAppOS() {
+        if (!osSelecionada) return;
+
+        const os = ordens.find((item) => item.numero === osSelecionada);
+        if (!os || os.status !== "Concluído") return;
+
+        let telefone = String(os.telefone || "").replace(/\\D/g, "");
+        if (telefone.startsWith("0")) telefone = telefone.replace(/^0+/, "");
+        if (!telefone.startsWith("55")) telefone = "55" + telefone;
+
+        if (telefone.length < 12 || telefone.length > 13) {
+          mensagem(
+            "mensagemDetalhes",
+            "O telefone cadastrado não parece estar no formato válido. Confira o DDD e o número do cliente.",
+            true,
+          );
+          return;
+        }
+
+        const texto =
+          "Olá! Aqui é da Eletrônica Soares.\\n\\n" +
+          "Informamos que o reparo do seu aparelho de televisão foi concluído.\\n\\n" +
+          "Seu aparelho já está disponível para retirada em nossa assistência.\\n\\n" +
+          "Agradecemos pela preferência!";
+
+        const url =
+          "https://web.whatsapp.com/send?phone=" +
+          telefone +
+          "&text=" +
+          encodeURIComponent(texto);
+
+        window.open(url, "_blank");
       }
 
       function fecharDetalhes() {
@@ -1639,6 +1695,7 @@
             $("novoStatus").value,
           );
           await carregarOrdens();
+          verOS(osSelecionada);
           mensagem("mensagemDetalhes", "Status atualizado com sucesso!");
         } catch (erro) {
           mensagem("mensagemDetalhes", erro.message, true);
