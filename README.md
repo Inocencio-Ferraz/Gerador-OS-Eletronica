@@ -32,4 +32,19 @@ Para utilizar o sistema, são necessários:
 
 ## Autores
 
-\<table> \<tr> \<td align="center"> \<a href="[https://github.com/Inocencio-Ferraz](https://github.com/Inocencio-Ferraz)"> \<img src="[https://github.com/Inocencio-Ferraz.png](https://github.com/Inocencio-Ferraz.png)" width="110px" alt="Inocencio-Ferraz"/>\<br/> \<strong>Inocencio-Ferraz\</strong> \</a> \</td> \<td align="center"> \<a href="[https://github.com/clebio0901](https://github.com/clebio0901)"> \<img src="[https://github.com/clebio0901.png](https://github.com/clebio0901.png)" width="110px" alt="clebio0901"/>\<br/> \<strong>clebio0901\</strong> \</a> \</td> \</tr> \</table>
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/Inocencio-Ferraz">
+        <img src="https://github.com/Inocencio-Ferraz.png" width="110px" alt="Inocencio-Ferraz"/><br/>
+        <strong>Inocencio-Ferraz</strong>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/clebio0901">
+        <img src="https://github.com/clebio0901.png" width="110px" alt="clebio0901"/><br/>
+        <strong>clebio0901</strong>
+      </a>
+    </td>
+  </tr>
+</table>
