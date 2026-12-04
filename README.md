@@ -4,10 +4,6 @@
 
 O **Gerador de Ordens de Serviço** é uma aplicação web desenvolvida para auxiliar no gerenciamento de uma assistência técnica de eletrônicos.
 
-O sistema permite cadastrar clientes e ordens de serviço, acompanhar o andamento dos reparos, consultar o histórico de atendimentos e controlar os pagamentos e gastos.
-
-Os dados são armazenados no Google Planilhas, permitindo consultar e gerenciar as informações de forma prática.
-
 ## Tecnologias utilizadas
 
 - **Google Apps Script:** desenvolvimento da aplicação e integração com o Google Planilhas.
@@ -20,22 +16,7 @@ Os dados são armazenados no Google Planilhas, permitindo consultar e gerenciar 
 
 Para utilizar o sistema, são necessários:
 
-- Conta Google.
-- Acesso à internet.
-- Navegador web atualizado.
-- Planilha do Google configurada para armazenar os dados.
-- Aplicação publicada por meio do Google Apps Script.
-
-### Ferramentas para desenvolvimento
-
-Para editar e enviar alterações ao projeto localmente, também são utilizadas:
-
-- **Node.js e npm:** ambiente necessário para utilizar as ferramentas de desenvolvimento.
-- **Google clasp:** ferramenta de linha de comando para gerenciar e enviar os arquivos do Google Apps Script.
-- **Visual Studio Code:** editor de código recomendado.
-- **Git:** controle de versão do projeto.
-
-> Não é necessário instalar essas ferramentas de desenvolvimento para utilizar a aplicação já publicada.
+- Planilha do Google.
 
 ## Funcionalidades
 
